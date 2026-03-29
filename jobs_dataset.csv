@@ -1,0 +1,11 @@
+job_title,skills_required,description
+Data Scientist,Python Machine Learning Pandas SQL Deep Learning Scikit-Learn,Build predictive models and analyze complex datasets.
+ML Engineer,Python Machine Learning TensorFlow PyTorch AWS NLP C++,Deploy scalable machine learning models to production.
+Data Analyst,SQL Excel Python Tableau PowerBI Data Visualization,Visualize data trends and create business reports.
+Backend Developer,Python Django Flask SQL API Node.js PostgreSQL,Build and maintain robust server-side APIs and databases.
+Frontend Developer,HTML CSS JavaScript React Vue Web UI/UX,"Design responsive, accessible user interfaces."
+Full Stack Developer,JavaScript React Node.js MongoDB Express HTML CSS,Handle both client-side and server-side application logic.
+DevOps Engineer,AWS Docker Kubernetes Linux CI/CD Jenkins,Automate deployments and manage cloud infrastructure.
+Cloud Architect,AWS Azure Google Cloud Architecture Networking Security,Design secure and highly available cloud systems.
+Database Administrator,SQL MySQL Oracle Database Tuning Backup Recovery,"Ensure database performance, security, and uptime."
+AI Research Scientist,Python Deep Learning PyTorch NLP Computer Vision Transformers,Research and implement state-of-the-art AI architectures.

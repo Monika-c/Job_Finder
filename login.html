@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Sign In & Sign Up</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; min-height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(45deg, #ff007f, #7928ca, #00d4ff); background-size: 300% 300%; animation: gradientBG 10s ease infinite; overflow: hidden; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .glass-container { position: relative; width: 380px; min-height: 500px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); padding: 40px; color: white; overflow: hidden; transition: all 0.5s ease; }
+        .glass-container::before { content: ''; position: absolute; top: -50px; left: -50px; width: 150px; height: 150px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; filter: blur(20px); z-index: -1; }
+        .glass-container::after { content: ''; position: absolute; bottom: -50px; right: -50px; width: 150px; height: 150px; background: rgba(0, 212, 255, 0.3); border-radius: 50%; filter: blur(20px); z-index: -1; }
+        h2 { text-align: center; margin-bottom: 20px; font-size: 32px; font-weight: 600; }
+        .input-group { margin-bottom: 25px; position: relative; }
+        .input-group input { width: 100%; padding: 12px 15px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; color: white; font-size: 16px; outline: none; box-sizing: border-box; transition: all 0.3s ease; }
+        .input-group input::placeholder { color: rgba(255, 255, 255, 0.7); }
+        .input-group input:focus { background: rgba(255, 255, 255, 0.15); border-color: #00d4ff; box-shadow: 0 0 10px rgba(0, 212, 255, 0.3); }
+        .submit-btn { width: 100%; padding: 12px; background: linear-gradient(90deg, #ff007f, #7928ca); border: none; border-radius: 8px; color: white; font-size: 18px; font-weight: bold; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-top: 10px; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 0, 127, 0.4); }
+        .toggle-text { text-align: center; margin-top: 25px; font-size: 14px; }
+        .toggle-text span { font-weight: bold; color: #00d4ff; cursor: pointer; text-decoration: underline; }
+        #signup-form { display: none; }
+        .message { text-align: center; color: #00ff88; font-weight: bold; margin-bottom: 15px; }
+        .error { text-align: center; color: #ff4d4d; font-weight: bold; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="glass-container" id="container">
+        
+        {% if message %}<div class="message">{{ message }}</div>{% endif %}
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+        <div id="signin-form">
+            <h2>Welcome Back</h2>
+            <form action="/login" method="POST">
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <div class="toggle-text">
+                Don't have an account? <span onclick="toggleForms()">Sign Up</span>
+            </div>
+        </div>
+
+        <div id="signup-form">
+            <h2>Create Account</h2>
+            <form action="/signup" method="POST">
+                <div class="input-group">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+            <div class="toggle-text">
+                Already have an account? <span onclick="toggleForms()">Login</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleForms() {
+            const signin = document.getElementById('signin-form');
+            const signup = document.getElementById('signup-form');
+            if (signin.style.display === 'none') {
+                signin.style.display = 'block'; signup.style.display = 'none';
+            } else {
+                signin.style.display = 'none'; signup.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Recommender</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input, textarea, button { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;}
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #0056b3; }
+        .job-card { background: #f8f9fa; padding: 15px; margin-top: 15px; border-radius: 6px; border-left: 5px solid #28a745; }
+        .match-score { color: #28a745; font-weight: bold; float: right; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>AI-Powered Job Recommender</h2>
+    {% if logged_in_name %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 10px; background: #e9ecef; border-radius: 8px;">
+        <span style="font-weight: bold; color: #333;">👤 Logged in as: {{ logged_in_name }}</span>
+        <a href="/logout" style="text-decoration: none; background-color: #ff4d4d; color: white; padding: 8px 15px; border-radius: 5px; font-weight: bold; font-size: 14px; transition: background 0.3s;">
+            Logout
+        </a>
+    </div>
+    {% endif %}
+    <p>Enter your details and skills below to find your perfect job match.</p>
+
+    <form action="/recommend" method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="number" name="experience" placeholder="Years of Experience" required>
+        <textarea name="skills" rows="3" placeholder="Enter your skills (e.g., Python, Machine Learning, PyTorch, React)" required></textarea>
+        <button type="submit">Find My Matches</button>
+    </form>
+
+    {% if jobs %}
+        <hr style="margin-top: 30px;">
+        <h3>Top Matches for {{ user_name }}</h3>
+        {% for job in jobs %}
+            <div class="job-card">
+                <h4>{{ job.job_title }} <span class="match-score">{{ job.match_score }}% Match</span></h4>
+                <p><strong>Required Skills:</strong> {{ job.skills_required }}</p>
+                <p>{{ job.description }}</p>
+            </div>
+        {% endfor %}
+        {% if not jobs %}
+            <p style="color: red;">No strong matches found. Try adding more skills!</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+</body>
+</html>
